@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Money IA — Plataforma de Produtos & Afiliados</title>
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --card-bg: #121620;
+      --card-2: #181d2a;
+      --border: #242b3d;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #3b82f6;
+      --warn: #f59e0b;
+      --offline: #6b7280;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding: 14px;
+      padding-bottom: 84px;
+    }
+
+    /* Topo */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo-m {
+      width: 46px;
+      height: 46px;
+      background-color: #000000;
+      border: 1px solid #2c3347;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 23px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-info span {
+      font-size: 11px;
+      color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .wallet-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .wallet-pill small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .wallet-pill strong {
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    /* Resumo rápido */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 639px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stat-card small {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-card strong {
+      font-size: 15px;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-right: 5px;
+    }
+
+    .offline-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--offline);
+      margin-right: 5px;
+    }
+
+    /* Navegação principal */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      body {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 20px;
+        padding-bottom: 60px;
+      }
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .nav-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Secções */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    p.desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #042814;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      padding: 9px 11px;
+      font-size: 12px;
+      width: auto;
+    }
+
+    /* Cartões de Produtos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .badge-cat {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+    }
+
+    .badge-aff {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .box-result {
+      margin-top: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-line;
+      display: none;
+    }
+
+    .box-result.show {
+      display: block;
+    }
+
+    .list-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .list-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .list-item span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .status-online {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .status-offline {
+      background: rgba(107, 114, 128, 0.2);
+      color: #d1d5db;
+    }
+
+    .chat-bubble {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-m">M</div>
+      <div class="brand-info">
+        <h1>MONEY IA</h1>
+        <span>Marketplace & Afiliados • Taxa 10%</span>
+      </div>
+    </div>
+    <div class="wallet-pill">
+      <small>Saldo Simulado</small>
+      <strong id="top-saldo">0.00 MT</strong>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <small>Online Agora</small>
+      <strong id="stat-online"><span class="online-dot"></span>12</strong>
+    </div>
+    <div class="stat-card">
+      <small>Produtos Criados</small>
+      <strong id="stat-produtos">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>Minhas Afiliações</small>
+      <strong id="stat-afiliacoes">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>Vendas / Compras</small>
+      <strong id="stat-movimentos">0</strong>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="trocarPagina('vitrine', this)">🛍️ Vitrine & Comprar</button>
+    <button class="nav-btn" onclick="trocarPagina('criar', this)">➕ Criar Produto</button>
+    <button class="nav-btn" onclick="trocarPagina('afiliados', this)">🤝 Área de Afiliados</button>
+    <button class="nav-btn" onclick="trocarPagina('comunidade', this)">👥 Online & Chat IA</button>
+    <button class="nav-btn" onclick="trocarPagina('painel', this)">📊 Painel & Taxa 10%</button>
+  </div>
+
+  <!-- 1. VITRINE / COMPRAR -->
+  <section id="vitrine" class="page active">
+    <div class="panel">
+      <h2>Vitrine de Produtos</h2>
+      <p class="desc">A vitrine começa vazia para criares os teus próprios produtos na aba "Criar Produto". Taxa fixa da plataforma: <strong>10%</strong>.</p>
+      <div id="lista-vitrine" class="products-grid"></div>
+      <div id="feedback-compra" class="box-result"></div>
+    </div>
+  </section>
+
+  <!-- 2. CRIAR PRODUTO -->
+  <section id="criar" class="page">
+    <div class="panel">
+      <h2>Criar Novo Produto</h2>
+      <p class="desc">Publica o teu produto ou serviço na MONEY IA e define a comissão para afiliados.</p>
+
+      <label>Nome do Produto</label>
+      <input type="text" id="prod-nome" placeholder="Ex: Pack de Templates para Instagram" />
+
+      <div class="row-2">
+        <div>
+          <label>Categoria</label>
+          <select id="prod-cat">
+            <option value="Produto Digital">Produto Digital</option>
+            <option value="Curso / Mentoria">Curso / Mentoria</option>
+            <option value="Serviço / Consultoria">Serviço / Consultoria</option>
+            <option value="Produto Físico">Produto Físico</option>
+          </select>
+        </div>
+        <div>
+          <label>Preço (MT)</label>
+          <input type="number" id="prod-preco" placeholder="Ex: 500" min="1" />
+        </div>
+      </div>
+
+      <label>Comissão de Afiliado (%)</label>
+      <input type="number" id="prod-comissao" placeholder="Ex: 20" value="20" min="0" max="80" />
+
+      <label>Descrição Curta</label>
+      <textarea id="prod-desc" rows="2" placeholder="Explica o que o comprador recebe e o principal benefício..."></textarea>
+
+      <button class="btn btn-primary" onclick="criarProduto()">Publicar Produto na Vitrine</button>
+      <div id="feedback-criar" class="box-result"></div>
+    </div>
+  </section>
+
+  <!-- 3. ÁREA DE AFILIADOS -->
+  <section id="afiliados" class="page">
+    <div class="panel">
+      <h2>Painel de Afiliados</h2>
+      <p class="desc">Escolhe um produto criado na plataforma, gera o teu link de afiliado e simula vendas com taxa de plataforma de <strong>10%</strong>.</p>
+
+      <label>Selecionar Produto para Divulgar</label>
+      <select id="af-produto-select"></select>
+
+      <button class="btn btn-primary" onclick="gerarLinkAfiliado()">Gerar Meu Link de Afiliado</button>
+      <div id="link-afiliado-box" class="box-result"></div>
+
+      <button class="btn btn-outline" onclick="simularVendaAfiliado()">Simular Venda por Este Link</button>
+      <div id="venda-afiliado-box" class="box-result"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Meus Links & Afiliações</h2>
+      <div id="lista-afiliacoes"></div>
+    </div>
+  </section>
+
+  <!-- 4. PESSOAS ONLINE & CONVERSAS IA -->
+  <section id="comunidade" class="page">
+    <div class="panel">
+      <h2>Pessoas Online na Plataforma</h2>
+      <p class="desc">Começa com <strong>12 pessoas online</strong>. Quando entra uma nova pessoa, o contador aumenta (13, 15, etc.) e alguns utilizadores alternam entre <strong>Online</strong> e <strong>Offline</strong> automaticamente.</p>
+
+      <div class="row-2">
+        <button class="btn btn-primary btn-sm" style="width:100%;" onclick="simularNovaPessoaEntrando()">+ Nova Pessoa Entrou</button>
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-top:0;" onclick="alternarStatusUsuarios()">Atualizar Online / Offline</button>
+      </div>
+
+      <div id="lista-usuarios-online" style="margin-top: 12px;"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Conversas da Comunidade (Geradas por IA)</h2>
+      <p class="desc">Mensagens ilustrativas geradas por IA sobre criação de produtos, afiliados e taxa de 10%.</p>
+
+      <label>Gerar Nova Conversa com IA</label>
+      <input type="text" id="topico-ia-chat" placeholder="Ex: dicas para vender como afiliado ou criar produto digital" />
+      <button class="btn btn-primary" onclick="gerarConversaIA()">Gerar Conversa IA</button>
+
+      <div id="lista-conversas-ia" style="margin-top: 14px;"></div>
+    </div>
+  </section>
+
+  <!-- 5. PAINEL FINANCEIRO (TAXA 10%) + FERRAMENTAS RÁPIDAS -->
+  <section id="painel" class="page">
+    <div class="panel">
+      <h2>Simulador de Repasse (Taxa 10%)</h2>
+      <p class="desc">Vê como fica o valor de uma venda considerando a taxa da MONEY IA de <strong>10%</strong> e a comissão do afiliado.</p>
+
+      <label>Valor da Venda (MT)</label>
+      <input type="number" id="sim-valor" placeholder="Ex: 1000" oninput="simularRepasse()" />
+
+      <label>Comissão do Afiliado (%)</label>
+      <input type="number" id="sim-comissao" placeholder="Ex: 20" value="20" oninput="simularRepasse()" />
+
+      <div id="sim-resultado" class="box-result show">💰 RESUMO DE REPASSE (TAXA 10%)
+
+• Valor da Venda: 0.00 MT
+• Taxa Money IA (10%): -0.00 MT
+• Comissão Afiliado (20%): -0.00 MT
+• Valor Líquido do Produtor: 0.00 MT</div>
+    </div>
+
+    <div class="panel">
+      <h2>Histórico de Movimentos</h2>
+      <div id="lista-movimentos"></div>
+      <button class="btn btn-outline" onclick="limparDados()">Limpar Todos os Dados</button>
+    </div>
+
+    <div class="panel">
+      <h2>Apoio Rápido MONEY IA (Anúncio / Ideia)</h2>
+      <label>Produto ou Ideia</label>
+      <input type="text" id="ia-input" placeholder="Ex: Mentoria de Vendas no WhatsApp" />
+      <button class="btn btn-primary" onclick="gerarCopyRapido()">Gerar Texto de Divulgação</button>
+      <div id="ia-resultado" class="box-result"></div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = "money_ia_scalepay_v2";
+
+    const NOMES_EXEMPLO = [
+      "Edson M.", "Nádia C.", "Bruno T.", "Helena S.", "kelvin P.", "Miriam L.",
+      "Dário F.", "Shelton R.", "Carla V.", "Tiago N.", "Yara B.", "Lucas G.",
+      "ines A.", "Fábio K.", "Sónia D.", "César W.", "Amélia H.", "Rúben Z."
+    ];
+
+    const CONVERSAS_IA_BASE = [
+      {
+        autor: "IA • Edson M.",
+        hora: "Agora",
+        texto: "Acabei de configurar o meu produto na MONEY IA. A taxa de 10% ajuda bastante a manter o preço competitivo para quem compra."
+      },
+      {
+        autor: "IA • Nádia C.",
+        hora: "2 min",
+        texto: "Estou a testar afiliação nos produtos criados aqui. Quando o link é partilhado no WhatsApp e TikTok, fica muito simples acompanhar as comissões."
+      },
+      {
+        autor: "IA • Bruno T.",
+        hora: "5 min",
+        texto: "Dica rápida: cria primeiro um produto bem direto e define uma comissão justa para afiliados ajudarem na divulgação."
+      }
+    ];
+
+    function criarUsuariosIniciais() {
+      // 12 pessoas online inicialmente
+      return NOMES_EXEMPLO.slice(0, 15).map((nome, idx) => ({
+        id: "u_" + idx,
+        nome,
+        atividade: idx % 2 === 0 ? "A criar produtos" : "Na área de afiliados",
+        online: idx < 12
+      }));
+    }
+
+    function estadoInicial() {
+      return {
+        saldo: 0,
+        produtos: [], // Sem produtos iniciais — criados por ti
+        afiliacoes: [],
+        movimentos: [],
+        usuarios: criarUsuariosIniciais(),
+        conversasIA: [...CONVERSAS_IA_BASE]
+      };
+    }
+
+    let state = carregarEstado();
+
+    function carregarEstado() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.usuarios) || parsed.usuarios.length === 0) {
+            parsed.usuarios = criarUsuariosIniciais();
+          }
+          if (!Array.isArray(parsed.conversasIA) || parsed.conversasIA.length === 0) {
+            parsed.conversasIA = [...CONVERSAS_IA_BASE];
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      return estadoInicial();
+    }
+
+    function salvarEstado() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      atualizarInterface();
+    }
+
+    function trocarPagina(id, btn) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function mostrarBox(id, texto) {
+      const el = document.getElementById(id);
+      el.innerText = texto;
+      el.classList.add("show");
+    }
+
+    function criarProduto() {
+      const nome = document.getElementById("prod-nome").value.trim();
+      const categoria = document.getElementById("prod-cat").value;
+      const preco = parseFloat(document.getElementById("prod-preco").value);
+      const comissao = parseFloat(document.getElementById("prod-comissao").value) || 0;
+      const desc = document.getElementById("prod-desc").value.trim() || "Produto criado na plataforma MONEY IA.";
+
+      if (!nome || isNaN(preco) || preco <= 0) {
+        mostrarBox("feedback-criar", "⚠️ Preenche o nome do produto e um preço válido maior que 0.");
+        return;
+      }
+
+      const novo = {
+        id: "p_" + Date.now(),
+        nome,
+        categoria,
+        preco,
+        comissao,
+        desc
+      };
+
+      state.produtos.unshift(novo);
+      state.movimentos.unshift({
+        titulo: `Produto criado: ${nome}`,
+        detalhe: `Preço: ${preco.toFixed(2)} MT • Comissão afiliado: ${comissao}% • Taxa plataforma: 10%`
+      });
+
+      document.getElementById("prod-nome").value = "";
+      document.getElementById("prod-preco").value = "";
+      document.getElementById("prod-desc").value = "";
+
+      salvarEstado();
+      mostrarBox("feedback-criar", `✅ Produto "${nome}" criado e publicado na Vitrine!`);
+    }
+
+    function comprarProduto(id) {
+      const prod = state.produtos.find(p => p.id === id);
+      if (!prod) return;
+
+      const taxaPlataforma = prod.preco * 0.10;
+      const valorProdutor = prod.preco - taxaPlataforma;
+
+      state.movimentos.unshift({
+        titulo: `Compra: ${prod.nome}`,
+        detalhe: `Valor pago: ${prod.preco.toFixed(2)} MT | Taxa Money IA (10%): ${taxaPlataforma.toFixed(2)} MT | Líquido base: ${valorProdutor.toFixed(2)} MT`
+      });
+
+      salvarEstado();
+      mostrarBox(
+        "feedback-compra",
+        `🛒 COMPRA REGISTADA\n\n• Produto: ${prod.nome}\n• Valor: ${prod.preco.toFixed(2)} MT\n• Taxa Money IA (10%): ${taxaPlataforma.toFixed(2)} MT\n• Repasse líquido (sem afiliado): ${valorProdutor.toFixed(2)} MT`
+      );
+    }
+
+    function afiliarSe(id) {
+      const prod = state.produtos.find(p => p.id === id);
+      if (!prod) return;
+
+      const jaExiste = state.afiliacoes.some(a => a.produtoId === id);
+      if (!jaExiste) {
+        const codigo = "MIA-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        state.afiliacoes.unshift({
+          produtoId: prod.id,
+          nomeProduto: prod.nome,
+          comissao: prod.comissao,
+          codigo,
+          link: `https://moneyia.app/ref/${codigo}`
+        });
+        state.movimentos.unshift({
+          titulo: `Afiliação ativada: ${prod.nome}`,
+          detalhe: `Código: ${codigo} • Comissão: ${prod.comissao}%`
+        });
+        salvarEstado();
+      }
+
+      const btnAfiliados = document.querySelectorAll(".nav-btn")[2];
+      trocarPagina("afiliados", btnAfiliados);
+      document.getElementById("af-produto-select").value = id;
+      gerarLinkAfiliado();
+    }
+
+    function gerarLinkAfiliado() {
+      const id = document.getElementById("af-produto-select").value;
+      const prod = state.produtos.find(p => p.id === id);
+      if (!prod) {
+        mostrarBox("link-afiliado-box", "⚠️ Cria primeiro um produto na aba 'Criar Produto' para gerar links de afiliado.");
+        return;
+      }
+
+      let afil = state.afiliacoes.find(a => a.produtoId === id);
+      if (!afil) {
+        const codigo = "MIA-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        afil = {
+          produtoId: prod.id,
+          nomeProduto: prod.nome,
+          comissao: prod.comissao,
+          codigo,
+          link: `https://moneyia.app/ref/${codigo}`
+        };
+        state.afiliacoes.unshift(afil);
+        salvarEstado();
+      }
+
+      const valorComissao = (prod.preco * prod.comissao) / 100;
+      mostrarBox(
+        "link-afiliado-box",
+        `🔗 LINK DE AFILIADO GERADO\n\n• Produto: ${prod.nome}\n• Link: ${afil.link}\n• Comissão por venda (${prod.comissao}%): ${valorComissao.toFixed(2)} MT`
+      );
+    }
+
+    function simularVendaAfiliado() {
+      const id = document.getElementById("af-produto-select").value;
+      const prod = state.produtos.find(p => p.id === id);
+      if (!prod) {
+        mostrarBox("venda-afiliado-box", "⚠️ Nenhum produto selecionado.");
+        return;
+      }
+
+      const taxaPlataforma = prod.preco * 0.10;
+      const comissaoAfiliado = (prod.preco * prod.comissao) / 100;
+      const liquidoProdutor = Math.max(0, prod.preco - taxaPlataforma - comissaoAfiliado);
+
+      state.saldo += comissaoAfiliado;
+      state.movimentos.unshift({
+        titulo: `Venda como afiliado: ${prod.nome}`,
+        detalhe: `+${comissaoAfiliado.toFixed(2)} MT de comissão | Taxa Money IA (10%): ${taxaPlataforma.toFixed(2)} MT | Produtor: ${liquidoProdutor.toFixed(2)} MT`
+      });
+
+      salvarEstado();
+      mostrarBox(
+        "venda-afiliado-box",
+        `🎉 VENDA COMISSIONADA SIMULADA!\n\n• Produto: ${prod.nome} (${prod.preco.toFixed(2)} MT)\n• Tua Comissão (${prod.comissao}%): +${comissaoAfiliado.toFixed(2)} MT\n• Taxa Money IA (10%): ${taxaPlataforma.toFixed(2)} MT\n• Líquido do Produtor: ${liquidoProdutor.toFixed(2)} MT`
+      );
+    }
+
+    // Simulação de pessoas online e alternância online/offline
+    function simularNovaPessoaEntrando() {
+      const incremento = Math.random() < 0.55 ? 1 : 2; // sobe de 12 para 13, 15, etc.
+      const atividades = ["A criar produto", "A testar afiliados", "A ver a vitrine", "A simular ganhos (10%)"];
+
+      for (let i = 0; i < incremento; i++) {
+        const nomeBase = NOMES_EXEMPLO[(state.usuarios.length + i) % NOMES_EXEMPLO.length];
+        state.usuarios.unshift({
+          id: "u_" + Date.now() + "_" + i,
+          nome: nomeBase,
+          atividade: atividades[(state.usuarios.length + i) % atividades.length],
+          online: true
+        });
+      }
+
+      // Garante pelo menos um offline para mostrar ambos os estados
+      const offlineCount = state.usuarios.filter(u => !u.online).length;
+      if (offlineCount === 0 && state.usuarios.length > 3) {
+        state.usuarios[state.usuarios.length - 1].online = false;
+      }
+
+      salvarEstado();
+    }
+
+    function alternarStatusUsuarios() {
+      if (!state.usuarios.length) return;
+      // Alterna o estado de 2 utilizadores aleatórios
+      const idx1 = Math.floor(Math.random() * state.usuarios.length);
+      const idx2 = Math.floor(Math.random() * state.usuarios.length);
+      state.usuarios[idx1].online = !state.usuarios[idx1].online;
+      state.usuarios[idx2].online = !state.usuarios[idx2].online;
+
+      // Mantém pelo menos 1 pessoa online
+      if (!state.usuarios.some(u => u.online)) {
+        state.usuarios[0].online = true;
+      }
+
+      salvarEstado();
+    }
+
+    function gerarConversaIA() {
+      const tema = document.getElementById("topico-ia-chat").value.trim();
+      const onlineUsers = state.usuarios.filter(u => u.online);
+      const autorEscolhido = onlineUsers.length
+        ? onlineUsers[Math.floor(Math.random() * onlineUsers.length)].nome
+        : "Membro";
+
+      const respostasIA = [
+        tema
+          ? `Sobre "${tema}": criar o próprio produto na MONEY IA e partilhar o link de afiliado ajuda a gerar movimento rápido com taxa de 10%.`
+          : "Quem cria produto e abre comissão para afiliados consegue escalar vendas sem gastar tanto em divulgação isolada.",
+        tema
+          ? `Testei "${tema}" por aqui: organizar bem o benefício do produto e divulgar nos grupos certos faz toda a diferença.`
+          : "A taxa de 10% da plataforma facilita calcular o lucro líquido antes mesmo de fechar a venda."
+      ];
+
+      const textoIA = respostasIA[Math.floor(Math.random() * respostasIA.length)];
+      state.conversasIA.unshift({
+        autor: `IA • ${autorEscolhido}`,
+        hora: "Agora",
+        texto: textoIA
+      });
+
+      document.getElementById("topico-ia-chat").value = "";
+      salvarEstado();
+    }
+
+    function simularRepasse() {
+      const valor = parseFloat(document.getElementById("sim-valor").value) || 0;
+      const comPct = parseFloat(document.getElementById("sim-comissao").value) || 0;
+      const taxa = valor * 0.10;
+      const comissao = (valor * comPct) / 100;
+      const produtor = Math.max(0, valor - taxa - comissao);
+
+      document.getElementById("sim-resultado").innerText =
+        `💰 RESUMO DE REPASSE (TAXA 10%)\n\n` +
+        `• Valor da Venda: ${valor.toFixed(2)} MT\n` +
+        `• Taxa Money IA (10%): -${taxa.toFixed(2)} MT\n` +
+        `• Comissão Afiliado (${comPct}%): -${comissao.toFixed(2)} MT\n` +
+        `• Valor Líquido do Produtor: ${produtor.toFixed(2)} MT`;
+    }
+
+    function gerarCopyRapido() {
+      const tema = document.getElementById("ia-input").value.trim() || "o nosso produto na MONEY IA";
+      mostrarBox(
+        "ia-resultado",
+        `📣 COPY PRONTO PARA DIVULGAR\n\nQueres dar o próximo passo com ${tema}?\nNa MONEY IA encontras produtos, oportunidades de afiliação e taxa de plataforma de apenas 10%.\n\n👉 Garante já o teu acesso e começa hoje mesmo!`
+      );
+    }
+
+    function limparDados() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = estadoInicial();
+      atualizarInterface();
+    }
+
+    function atualizarInterface() {
+      const totalOnline = state.usuarios.filter(u => u.online).length;
+      document.getElementById("top-saldo").innerText = `${state.saldo.toFixed(2)} MT`;
+      document.getElementById("stat-online").innerHTML = `<span class="online-dot"></span>${totalOnline}`;
+      document.getElementById("stat-produtos").innerText = state.produtos.length;
+      document.getElementById("stat-afiliacoes").innerText = state.afiliacoes.length;
+      document.getElementById("stat-movimentos").innerText = state.movimentos.length;
+
+      // Vitrine (sem produtos padrão)
+      const vitrineEl = document.getElementById("lista-vitrine");
+      if (!state.produtos.length) {
+        vitrineEl.innerHTML = `<p class="desc" style="grid-column: 1 / -1; margin-bottom:0;">Ainda não há produtos na vitrine. Vai à aba <strong>Criar Produto</strong> para adicionares os teus produtos.</p>`;
+      } else {
+        vitrineEl.innerHTML = state.produtos.map(p => {
+          const taxa = p.preco * 0.10;
+          return `
+            <div class="product-card">
+              <div>
+                <div class="badges">
+                  <span class="badge badge-cat">${p.categoria}</span>
+                  <span class="badge badge-aff">Afiliado: ${p.comissao}%</span>
+                </div>
+                <div class="product-title">${p.nome}</div>
+                <div class="product-desc">${p.desc}</div>
+              </div>
+              <div>
+                <div class="price-line">
+                  <span class="price-main">${p.preco.toFixed(2)} MT</span>
+                  <span class="price-sub">Taxa 10%: ${taxa.toFixed(2)} MT</span>
+                </div>
+                <div class="card-actions" style="margin-top: 10px;">
+                  <button class="btn btn-primary btn-sm" onclick="comprarProduto('${p.id}')">Comprar</button>
+                  <button class="btn btn-outline btn-sm" style="margin-top:0;" onclick="afiliarSe('${p.id}')">Afiliar-se</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Select de afiliados
+      const selectEl = document.getElementById("af-produto-select");
+      const atualSel = selectEl.value;
+      if (!state.produtos.length) {
+        selectEl.innerHTML = `<option value="">Cria um produto primeiro</option>`;
+      } else {
+        selectEl.innerHTML = state.produtos.map(p =>
+          `<option value="${p.id}">${p.nome} — ${p.preco.toFixed(2)} MT (Comissão ${p.comissao}%)</option>`
+        ).join("");
+        if (atualSel && state.produtos.some(p => p.id === atualSel)) {
+          selectEl.value = atualSel;
+        }
+      }
+
+      // Lista de afiliações
+      const afilListEl = document.getElementById("lista-afiliacoes");
+      if (!state.afiliacoes.length) {
+        afilListEl.innerHTML = `<p class="desc" style="margin-bottom:0;">Ainda não tens afiliações ativas.</p>`;
+      } else {
+        afilListEl.innerHTML = state.afiliacoes.map(a => `
+          <div class="list-item">
+            <strong>${a.nomeProduto} (${a.comissao}% comissão)</strong>
+            <span>Link: ${a.link} • Código: ${a.codigo}</span>
+          </div>
+        `).join("");
+      }
+
+      // Lista de utilizadores online / offline
+      const usersEl = document.getElementById("lista-usuarios-online");
+      usersEl.innerHTML = state.usuarios.slice(0, 16).map(u => `
+        <div class="user-row">
+          <div>
+            <strong><span class="${u.online ? "online-dot" : "offline-dot"}"></span>${u.nome}</strong>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${u.atividade}</div>
+          </div>
+          <span class="status-tag ${u.online ? "status-online" : "status-offline"}">
+            ${u.online ? "Online" : "Offline"}
+          </span>
+        </div>
+      `).join("");
+
+      // Conversas IA
+      const chatEl = document.getElementById("lista-conversas-ia");
+      chatEl.innerHTML = state.conversasIA.slice(0, 8).map(c => `
+        <div class="chat-bubble">
+          <div class="chat-meta">
+            <span>${c.autor}</span>
+            <span>${c.hora}</span>
+          </div>
+          <div>${c.texto}</div>
+        </div>
+      `).join("");
+
+      // Movimentos
+      const movEl = document.getElementById("lista-movimentos");
+      if (!state.movimentos.length) {
+        movEl.innerHTML = `<p class="desc">Sem movimentos registados ainda.</p>`;
+      } else {
+        movEl.innerHTML = state.movimentos.slice(0, 10).map(m => `
+          <div class="list-item">
+            <strong>${m.titulo}</strong>
+            <span>${m.detalhe}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    // Atualização periódica suave de status online/offline (a cada 12s)
+    setInterval(() => {
+      if (state.usuarios.length > 1) {
+        const idx = Math.floor(Math.random() * state.usuarios.length);
+        state.usuarios[idx].online = !state.usuarios[idx].online;
+        if (!state.usuarios.some(u => u.online)) {
+          state.usuarios[0].online = true;
+        }
+        salvarEstado();
+      }
+    }, 12000);
+
+    atualizarInterface();
+  </script>
+</body>
+</html>
